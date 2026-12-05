@@ -84,11 +84,16 @@
       </div>
 
       <!-- ERROR ALERT -->
-      <div id="register-error"
-        class="hidden mb-5 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm"
-        role="alert">
+       {% if messages %}
+          {% for message in messages %}
+            <div id="register-error"
+            class="hidden mb-5 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm"
+            role="alert">
+            {{ message }}
         Registration failed. Please check your details and try again.
       </div>
+          {% endfor %}
+        {% endif %}
 
       <!-- SUCCESS ALERT -->
       <div id="register-success"
@@ -98,7 +103,8 @@
       </div>
 
       <!-- REGISTRATION FORM -->
-      <form id="register-form" class="space-y-6">
+      <form id="register-form" class="space-y-6" method="post">
+        {% csrf_token %}
 
         <div>
           <label for="reg-org-name"
