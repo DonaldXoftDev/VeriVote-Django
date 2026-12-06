@@ -84,19 +84,11 @@
 
       </div>
 
-      <!-- ERROR ALERT -->
-      {% if messages %}
-        <div id="register-error" class="mb-5 space-y-2" role="alert">
-          {% for message in messages %}
-            <div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
-              {{ message }}
-            </div>
-          {% endfor %}
-        </div>
-      {% endif %}
+      <!-- ALERTS -->
+      {% include 'partials/messages.html' %}
 
       <!-- LOGIN FORM -->
-      <form id="login-form" class="space-y-6", method="post">
+      <form id="login-form" class="space-y-6" method="post">
         {% csrf_token %}
         <div>
           <label for="login-email"

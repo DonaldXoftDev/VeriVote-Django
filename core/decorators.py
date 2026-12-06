@@ -14,7 +14,7 @@ def super_admin_required(view_func):
             raise AuthenticationError('Please sign in to continue', 'login')
 
         if request.user.role != UserRole.SUPER_ADMIN:
-           raise ForbiddenError('You do not have permission to view this page', 'home')
+            raise ForbiddenError('You do not have permission to view this page', 'home')
 
         return view_func(request, *args, **kwargs)
     return wrapper
