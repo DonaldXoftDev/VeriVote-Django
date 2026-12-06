@@ -103,12 +103,9 @@
 
     </section>
 
-    <!-- HIDDEN ERROR BANNER (For API Wiring) -->
-    <div
-      id="admin-error"
-      role="alert"
-      class="hidden max-w-4xl mx-auto mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-      Unable to load organizer accounts. Please try again.
+    <!-- ALERTS -->
+    <div class="max-w-4xl mx-auto">
+      {% include 'partials/messages.html' %}
     </div>
 
     <!-- ORGANIZERS TABLE CARD -->
