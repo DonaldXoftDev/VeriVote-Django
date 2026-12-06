@@ -3,27 +3,33 @@ from django.contrib.auth import login
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 
+from core.exceptions import VerivoteBaseException
 from verivote.forms.register import RegisterForm
 from verivote.services.register import AuthService
 
 
 def register_view(request: HttpRequest) -> HttpResponse:
-    if request.method == 'POST':
-        form = RegisterForm(request.POST)
+    if request.method != 'POST':
+        return render(request, 'register.html', {'form': RegisterForm()})
 
-        if not form.is_valid():
-            error_msg_str = next(iter(form.erros.values()))[0]
-            messages.error(request, error_msg_str)
-            return redirect('register')
+    form = RegisterForm(request.POST)
+    if not form.is_valid():
+        error_msg = next(iter(form.errors.values()))[0]
+        messages.error(request, error_msg)
+        return render(request, 'register.html', {'form': form})
 
+    try:
         user = AuthService.register_organizer(
             email=form.cleaned_data['email'],
             password=form.cleaned_data['password'],
-            org_name=form.cleaned_data['organization']
-            )
-        login(request, user)
-        return redirect('organizer-lobby')
-    return render(request, 'register.html')
+            org_name=form.cleaned_data['organization'],
+        )
+    except VerivoteBaseException as exc:
+        messages.error(request, exc.message)
+        return render(request, 'register.html', {'form': form})
+
+    login(request, user)
+    return redirect('organizer-lobby')
 
 def login_view(request: HttpRequest) -> HttpResponse:
     return render(request, 'login.html')

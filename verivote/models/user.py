@@ -10,7 +10,7 @@ from .enums import UserRole
 class UserManager(BaseUserManager):
     def create_user(
         self, email: str, password: str, **extra_fields
-    ) :
+    ):
         if not email:
             raise ValueError("Email address is required")
 
